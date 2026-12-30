@@ -17,23 +17,28 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
-
+      # The Ubuntu runner image already ships the Android SDK; the
+      # android-actions/setup-android step failed on this repo, so use
+      # the preinstalled SDK directly.
       - name: Install Android SDK packages
-        run: sdkmanager "build-tools;35.0.0" "platforms;android-35"
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "build-tools;35.0.0" "platforms;android-35"
 
       - name: Install Pillow (icon generation)
         run: python3 -m pip install --quiet pillow
 
       - name: Build Repak.apk
         env:
-          BUILD_TOOLS: ${{ env.ANDROID_HOME }}/build-tools/35.0.0
-          ANDROID_JAR: ${{ env.ANDROID_HOME }}/platforms/android-35/android.jar
-          KEYSTORE: ${{ github.workspace }}/ci.keystore
           KEYSTORE_PASS: repak-ci
           KEY_ALIAS: repak
-          OUT_APK: ${{ github.workspace }}/Repak.apk
-        run: python3 build.py
+        run: |
+          export BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0"
+          export ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
+          export KEYSTORE="$GITHUB_WORKSPACE/ci.keystore"
+          export OUT_APK="$GITHUB_WORKSPACE/Repak.apk"
+          python3 build.py
 
       - uses: actions/upload-artifact@v4
         with:
