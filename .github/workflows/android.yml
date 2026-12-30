@@ -1,0 +1,41 @@
+name: Android build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: sdkmanager "build-tools;35.0.0" "platforms;android-35"
+
+      - name: Install Pillow (icon generation)
+        run: python3 -m pip install --quiet pillow
+
+      - name: Build Repak.apk
+        env:
+          BUILD_TOOLS: ${{ env.ANDROID_HOME }}/build-tools/35.0.0
+          ANDROID_JAR: ${{ env.ANDROID_HOME }}/platforms/android-35/android.jar
+          KEYSTORE: ${{ github.workspace }}/ci.keystore
+          KEYSTORE_PASS: repak-ci
+          KEY_ALIAS: repak
+          OUT_APK: ${{ github.workspace }}/Repak.apk
+        run: python3 build.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Repak-apk
+          path: Repak.apk
