@@ -55,11 +55,11 @@ public class Installer {
         File dir = new File(context.getCacheDir(),
                 "install/" + System.currentTimeMillis());
         if (!dir.mkdirs() && !dir.isDirectory()) {
-            throw new IOException("Tidak bisa membuat folder sementara");
+            throw new IOException("Could not create a temporary folder");
         }
         extractZip(bundle, dir, apks, 0);
         if (apks.isEmpty()) {
-            throw new IOException("Tidak ada file .apk di dalam bundle ini");
+            throw new IOException("No .apk files inside this bundle");
         }
         return filterSplits(context, apks);
     }
@@ -170,11 +170,11 @@ public class Installer {
 
     public static void requestInstallPermission(final Activity activity) {
         new AlertDialog.Builder(activity)
-                .setTitle("Izin install aplikasi")
-                .setMessage("Repak perlu izin \"Install aplikasi tidak dikenal\" "
-                        + "supaya bisa memasang file .apk / .apks. "
-                        + "Aktifkan untuk Repak di halaman berikutnya.")
-                .setPositiveButton("Buka pengaturan", new DialogInterface.OnClickListener() {
+                .setTitle("Install apps permission")
+                .setMessage("Repak needs the \"Install unknown apps\" permission "
+                        + "to install .apk / .apks files. "
+                        + "Enable it for Repak on the next screen.")
+                .setPositiveButton("Open settings", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int which) {
                         Intent intent = new Intent(
                                 Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
@@ -182,7 +182,7 @@ public class Installer {
                         activity.startActivity(intent);
                     }
                 })
-                .setNegativeButton("Batal", null)
+                .setNegativeButton("Cancel", null)
                 .show();
     }
 
@@ -238,29 +238,29 @@ public class Installer {
         String base;
         switch (status) {
             case PackageInstaller.STATUS_SUCCESS:
-                base = "Berhasil diinstal";
+                base = "Installed successfully";
                 break;
             case PackageInstaller.STATUS_FAILURE_ABORTED:
-                base = "Instalasi dibatalkan";
+                base = "Installation cancelled";
                 break;
             case PackageInstaller.STATUS_FAILURE_BLOCKED:
-                base = "Instalasi diblokir sistem";
+                base = "Installation blocked by the system";
                 break;
             case PackageInstaller.STATUS_FAILURE_CONFLICT:
-                base = "Konflik dengan aplikasi yang sudah terinstall "
-                        + "(mungkin beda tanda tangan — uninstall dulu versi lamanya)";
+                base = "Conflict with an already installed app "
+                        + "(possibly a different signature — uninstall the old version first)";
                 break;
             case PackageInstaller.STATUS_FAILURE_INCOMPATIBLE:
-                base = "Tidak kompatibel dengan HP ini";
+                base = "Not compatible with this phone";
                 break;
             case PackageInstaller.STATUS_FAILURE_INVALID:
-                base = "File APK/bundle tidak valid atau split-nya tidak lengkap";
+                base = "Invalid APK/bundle file or incomplete splits";
                 break;
             case PackageInstaller.STATUS_FAILURE_STORAGE:
-                base = "Penyimpanan tidak cukup";
+                base = "Not enough storage";
                 break;
             default:
-                base = "Instalasi gagal (status " + status + ")";
+                base = "Installation failed (status " + status + ")";
                 break;
         }
         if (message != null && message.length() > 0

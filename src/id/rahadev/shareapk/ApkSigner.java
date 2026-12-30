@@ -277,7 +277,7 @@ public class ApkSigner {
                 break;
             }
         }
-        if (eocdPos < 0) throw new IOException("ZIP tidak valid untuk ditandatangani");
+        if (eocdPos < 0) throw new IOException("Invalid ZIP to sign");
         byte[] eocd = new byte[tailSize - eocdPos];
         System.arraycopy(tail, eocdPos, eocd, 0, eocd.length);
         long centralSize = ZipIO.u32u(eocd, 12);
@@ -348,7 +348,7 @@ public class ApkSigner {
             while (remaining > 0) {
                 int read = raf.read(buffer, 0,
                         (int) Math.min(buffer.length, remaining));
-                if (read < 0) throw new IOException("File terpotong");
+                if (read < 0) throw new IOException("Truncated file");
                 out.write(buffer, 0, read);
                 remaining -= read;
             }

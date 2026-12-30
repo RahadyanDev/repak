@@ -4,10 +4,10 @@
 | --- | --- |
 | Product | Repak |
 | Package | `id.rahadev.shareapk` |
-| Current version | 2.0 (versionCode 2) |
+| Current version | 2.1 (versionCode 3) |
 | Platform | Android 8.0+ (API 26), target API 35 |
 | Repository | https://github.com/RahadyanDev/repak |
-| Status | v2.0 released; repository public since 2026-12-31 |
+| Status | v2.1 released; repository public since 2026-12-31 |
 | Last updated | 2026-12-31 |
 
 ## 1. Overview
@@ -258,13 +258,14 @@ needs no account.
   file-manager intent filters. Same package and signing key as v1, so it
   updates in place.
 - Repository made public 2026-12-31.
+- **v2.1** (2026-12-31) — full English UI (all tabs, dialogs, toasts,
+  progress and error messages); documentation and release notes are
+  English as well. Same package and signing key, updates v2.0 in place.
 
 ## 13. Future candidates
 
 - "Save base APK only (.apk)" option for split apps, mirroring the existing
   share-base-only option.
-- English UI localization (the current UI is Indonesian; repository
-  documentation is English).
 - A license file (MIT or GPL-3.0 under consideration; none chosen yet).
 - Batch clone, clone presets per app, and scheduled backups.
 - Richer install diagnostics (per-split decisions, signature comparison).

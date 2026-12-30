@@ -31,7 +31,7 @@ public class Arsc {
     public Arsc(byte[] data) throws IOException {
         this.data = data;
         if (data.length < 12 || StringPool.u16(data, 0) != 0x0002) {
-            throw new IOException("Bukan resources.arsc");
+            throw new IOException("Not a resources.arsc file");
         }
         headerSize = StringPool.u16(data, 2);
         int offset = headerSize;
@@ -49,7 +49,7 @@ public class Arsc {
             }
             offset += size;
         }
-        if (globalPool == null) throw new IOException("resources.arsc tanpa global pool");
+        if (globalPool == null) throw new IOException("resources.arsc without a global pool");
     }
 
     /** All values of a resource across configurations. */

@@ -61,18 +61,18 @@ public class ZipIO {
                     }
                 }
             }
-            if (eocd < 0) throw new IOException("Bukan file ZIP/APK (EOCD tidak ditemukan)");
+            if (eocd < 0) throw new IOException("Not a ZIP/APK file (EOCD not found)");
             int totalEntries = u16(tail, eocd + 10);
             long centralOffset = u32u(tail, eocd + 16);
             if (totalEntries == 0xFFFF || centralOffset == 0xFFFFFFFFL) {
-                throw new IOException("ZIP64 tidak didukung");
+                throw new IOException("ZIP64 is not supported");
             }
             raf.seek(centralOffset);
             for (int i = 0; i < totalEntries; i++) {
                 byte[] header = new byte[46];
                 raf.readFully(header);
                 if (u32(header, 0) != 0x02014b50) {
-                    throw new IOException("Central directory rusak");
+                    throw new IOException("Corrupt central directory");
                 }
                 Entry entry = new Entry();
                 entry.method = u16(header, 10);
@@ -99,7 +99,7 @@ public class ZipIO {
                 byte[] local = new byte[30];
                 raf.readFully(local);
                 if (u32(local, 0) != 0x04034b50) {
-                    throw new IOException("Local header rusak: " + entry.name);
+                    throw new IOException("Corrupt local header: " + entry.name);
                 }
                 int nameLen = u16(local, 26);
                 int extraLen = u16(local, 28);
@@ -120,7 +120,7 @@ public class ZipIO {
 
     public byte[] readEntry(Entry entry) throws IOException {
         if (entry.size > 256L * 1024 * 1024) {
-            throw new IOException("Entry terlalu besar: " + entry.name);
+            throw new IOException("Entry too large: " + entry.name);
         }
         RandomAccessFile raf = new RandomAccessFile(file, "r");
         try {
@@ -139,7 +139,7 @@ public class ZipIO {
                 in.close();
                 return out.toByteArray();
             }
-            throw new IOException("Metode kompresi tidak didukung: " + entry.method);
+            throw new IOException("Unsupported compression method: " + entry.method);
         } finally {
             raf.close();
         }
@@ -273,7 +273,7 @@ public class ZipIO {
                 while (remaining > 0) {
                     int read = raf.read(buffer, 0,
                             (int) Math.min(buffer.length, remaining));
-                    if (read < 0) throw new IOException("ZIP sumber terpotong");
+                    if (read < 0) throw new IOException("Source ZIP is truncated");
                     write(buffer, 0, read);
                     remaining -= read;
                 }

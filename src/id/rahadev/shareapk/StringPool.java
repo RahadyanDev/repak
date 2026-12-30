@@ -43,7 +43,7 @@ public class StringPool {
         int type = u16(data, offset);
         int headerSize = u16(data, offset + 2);
         int size = u32(data, offset + 4);
-        if (type != 0x0001) throw new IOException("Bukan string pool: 0x" + Integer.toHexString(type));
+        if (type != 0x0001) throw new IOException("Not a string pool: 0x" + Integer.toHexString(type));
         StringPool pool = new StringPool();
         pool.chunkSize = size;
         int stringCount = u32(data, offset + 8);

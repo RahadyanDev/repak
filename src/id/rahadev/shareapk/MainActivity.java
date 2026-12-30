@@ -213,7 +213,7 @@ public class MainActivity extends Activity {
                     try {
                         startActivity(confirm);
                     } catch (Exception e) {
-                        toast("Tidak bisa membuka konfirmasi instalasi");
+                        toast("Could not open the install confirmation");
                     }
                 }
                 return;
@@ -226,7 +226,7 @@ public class MainActivity extends Activity {
                 loadApps();
             } else {
                 new AlertDialog.Builder(this)
-                        .setTitle("Instalasi")
+                        .setTitle("Installation")
                         .setMessage(text)
                         .setPositiveButton("OK", null)
                         .show();
@@ -303,8 +303,8 @@ public class MainActivity extends Activity {
         header.setOrientation(LinearLayout.VERTICAL);
         header.setPadding(dp(16), dp(16), dp(16), dp(8));
         header.addView(label("Repak", 28, colText, true));
-        TextView subtitle = label("Share, backup, clone, rename, ganti icon, "
-                + "dan install .apks — semua dari satu aplikasi.", 13, colMuted, false);
+        TextView subtitle = label("Share, back up, clone, rename, re-icon, "
+                + "and install .apks — all from one app.", 13, colMuted, false);
         subtitle.setPadding(0, dp(2), 0, 0);
         header.addView(subtitle);
         root.addView(header);
@@ -312,7 +312,7 @@ public class MainActivity extends Activity {
         LinearLayout tabRow = new LinearLayout(this);
         tabRow.setOrientation(LinearLayout.HORIZONTAL);
         tabRow.setPadding(dp(16), dp(4), dp(16), dp(8));
-        String[] tabLabels = {"Aplikasi", "Backup", "Install"};
+        String[] tabLabels = {"Apps", "Backup", "Install"};
         for (int i = 0; i < 3; i++) {
             final int tab = i;
             Button b = chip(tabLabels[i]);
@@ -368,7 +368,7 @@ public class MainActivity extends Activity {
         container.setOrientation(LinearLayout.VERTICAL);
 
         EditText search = new EditText(this);
-        search.setHint("Cari nama aplikasi / package…");
+        search.setHint("Search app name / package…");
         search.setSingleLine(true);
         search.setTextSize(15);
         search.setTextColor(colText);
@@ -392,7 +392,7 @@ public class MainActivity extends Activity {
         LinearLayout filterRow = new LinearLayout(this);
         filterRow.setOrientation(LinearLayout.HORIZONTAL);
         filterRow.setPadding(dp(16), 0, dp(16), dp(4));
-        String[] labels = {"Pengguna", "Sistem", "Semua"};
+        String[] labels = {"User", "System", "All"};
         for (int i = 0; i < 3; i++) {
             final int mode = i;
             Button b = chip(labels[i]);
@@ -409,7 +409,7 @@ public class MainActivity extends Activity {
             filterBtns[i] = b;
             filterRow.addView(b);
         }
-        sortBtn = chip("Urut: Nama");
+        sortBtn = chip("Sort: Name");
         LinearLayout.LayoutParams sortLp = new LinearLayout.LayoutParams(0, dp(40), 1.25f);
         sortLp.leftMargin = dp(8);
         sortBtn.setLayoutParams(sortLp);
@@ -423,7 +423,7 @@ public class MainActivity extends Activity {
         container.addView(filterRow);
         refreshFilterButtons();
 
-        countText = label("Memuat daftar aplikasi…", 12, colMuted, false);
+        countText = label("Loading app list…", 12, colMuted, false);
         countText.setPadding(dp(16), dp(4), dp(16), dp(4));
         container.addView(countText);
 
@@ -449,7 +449,7 @@ public class MainActivity extends Activity {
             }
         });
         frame.addView(listView);
-        emptyText = label("Tidak ada aplikasi yang cocok.", 14, colMuted, false);
+        emptyText = label("No matching apps.", 14, colMuted, false);
         emptyText.setGravity(Gravity.CENTER);
         emptyText.setVisibility(View.GONE);
         frame.addView(emptyText, new FrameLayout.LayoutParams(
@@ -467,7 +467,7 @@ public class MainActivity extends Activity {
         bottomText.setLayoutParams(new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         bottomBar.addView(bottomText);
-        Button clearBtn = chip("Batal");
+        Button clearBtn = chip("Cancel");
         styleChip(clearBtn, false);
         clearBtn.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -490,7 +490,7 @@ public class MainActivity extends Activity {
             }
         });
         bottomBar.addView(backupBtn);
-        shareSelectedBtn = chip("Kirim");
+        shareSelectedBtn = chip("Share");
         styleChip(shareSelectedBtn, true);
         LinearLayout.LayoutParams shareLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, dp(44));
@@ -510,9 +510,9 @@ public class MainActivity extends Activity {
     private LinearLayout buildBackupTab() {
         LinearLayout container = new LinearLayout(this);
         container.setOrientation(LinearLayout.VERTICAL);
-        TextView info = label("Backup tersimpan di Download/Repak/Backup, "
-                + "jadi tetap aman walau Repak di-uninstall. Ketuk backup untuk "
-                + "install ulang (restore), kirim, atau hapus.", 13, colMuted, false);
+        TextView info = label("Backups are stored in Download/Repak/Backup, "
+                + "so they stay safe even if Repak is uninstalled. Tap a backup to "
+                + "reinstall (restore), share, or delete it.", 13, colMuted, false);
         info.setPadding(dp(16), dp(4), dp(16), dp(8));
         container.addView(info);
         FrameLayout frame = new FrameLayout(this);
@@ -530,8 +530,8 @@ public class MainActivity extends Activity {
             }
         });
         frame.addView(backupListView);
-        backupEmptyText = label("Belum ada backup.\nPilih aplikasi di tab Aplikasi, "
-                + "lalu Backup.", 14, colMuted, false);
+        backupEmptyText = label("No backups yet.\nPick an app in the Apps tab, "
+                + "then tap Backup.", 14, colMuted, false);
         backupEmptyText.setGravity(Gravity.CENTER);
         backupEmptyText.setVisibility(View.GONE);
         frame.addView(backupEmptyText, new FrameLayout.LayoutParams(
@@ -547,15 +547,15 @@ public class MainActivity extends Activity {
         layout.setPadding(dp(16), dp(8), dp(16), dp(24));
 
         layout.addView(label("Install .apk & .apks", 20, colText, true));
-        TextView info = label("Pilih file .apk, .apks, .apkm, .xapk, atau .zip "
-                + "berisi APK. Bundle split akan dipasang sekaligus dengan benar, "
-                + "seperti memakai SAI. Split yang tidak cocok dengan HP ini "
-                + "(arsitektur CPU / bahasa / kepadatan layar lain) otomatis dilewati.",
+        TextView info = label("Pick an .apk, .apks, .apkm, .xapk, or .zip file "
+                + "containing APKs. Split bundles are installed together correctly, "
+                + "just like SAI. Splits that do not match this phone "
+                + "(other CPU architecture / language / screen density) are skipped automatically.",
                 14, colMuted, false);
         info.setPadding(0, dp(6), 0, dp(16));
         layout.addView(info);
 
-        Button pickBtn = primaryButton("Pilih file untuk diinstall");
+        Button pickBtn = primaryButton("Pick a file to install");
         pickBtn.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(52)));
         pickBtn.setOnClickListener(new View.OnClickListener() {
@@ -565,12 +565,12 @@ public class MainActivity extends Activity {
         });
         layout.addView(pickBtn);
 
-        TextView shareInfo = label("Mau kirim aplikasi split ke HP lain? Kirim juga "
-                + "Repak-nya, supaya di HP penerima file .apks bisa langsung diinstall.",
+        TextView shareInfo = label("Sending a split app to another phone? Send "
+                + "Repak too, so the receiving phone can install the .apks file right away.",
                 14, colMuted, false);
         shareInfo.setPadding(0, dp(20), 0, dp(10));
         layout.addView(shareInfo);
-        Button shareSelfBtn = secondaryButton("Kirim Repak ke HP lain");
+        Button shareSelfBtn = secondaryButton("Send Repak to another phone");
         shareSelfBtn.setLayoutParams(new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(48)));
         shareSelfBtn.setOnClickListener(new View.OnClickListener() {
@@ -580,9 +580,9 @@ public class MainActivity extends Activity {
         });
         layout.addView(shareSelfBtn);
 
-        TextView note = label("Catatan: aplikasi hasil clone ditandatangani kunci "
-                + "baru, jadi aplikasi yang memeriksa tanda tangan aslinya "
-                + "(banking, DRM, Play Integrity) mungkin menolak jalan sebagai clone.",
+        TextView note = label("Note: clones are signed with a new key, "
+                + "so apps that verify their original signature "
+                + "(banking, DRM, Play Integrity) may refuse to run as clones.",
                 12, colMuted, false);
         note.setPadding(0, dp(20), 0, 0);
         layout.addView(note);
@@ -596,13 +596,13 @@ public class MainActivity extends Activity {
     }
 
     private void showSortDialog() {
-        final String[] options = {"Nama A–Z", "Ukuran terbesar", "Terbaru diinstal"};
+        final String[] options = {"Name A–Z", "Largest size", "Recently installed"};
         new AlertDialog.Builder(this)
-                .setTitle("Urutkan")
+                .setTitle("Sort by")
                 .setItems(options, new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int which) {
                         sortMode = which;
-                        sortBtn.setText("Urut: " + new String[]{"Nama", "Ukuran", "Terbaru"}[which]);
+                        sortBtn.setText("Sort: " + new String[]{"Name", "Size", "Recent"}[which]);
                         applyFilter();
                     }
                 })
@@ -671,8 +671,8 @@ public class MainActivity extends Activity {
         filtered = out;
         if (adapter != null) adapter.notifyDataSetChanged();
         if (countText != null && !all.isEmpty()) {
-            countText.setText(filtered.size() + " aplikasi • ketuk untuk opsi, "
-                    + "tahan / centang untuk pilih banyak");
+            countText.setText(filtered.size() + " apps • tap for options, "
+                    + "long-press / check to select several");
         }
         if (emptyText != null) {
             emptyText.setVisibility(filtered.isEmpty() && !all.isEmpty()
@@ -711,9 +711,9 @@ public class MainActivity extends Activity {
                 if (item.isSplit()) anySplit = true;
             }
         }
-        bottomText.setText(selected.size() + " dipilih • " + formatSize(total)
-                + (anySplit ? "\nSplit dikirim sebagai bundle .apks" : ""));
-        shareSelectedBtn.setText("Kirim (" + selected.size() + ")");
+        bottomText.setText(selected.size() + " selected • " + formatSize(total)
+                + (anySplit ? "\nSplits are shared as an .apks bundle" : ""));
+        shareSelectedBtn.setText("Share (" + selected.size() + ")");
         bottomBar.setVisibility(View.VISIBLE);
     }
 
@@ -782,7 +782,7 @@ public class MainActivity extends Activity {
             sub.setText(item.pkg + " • v" + item.version);
             StringBuilder m = new StringBuilder(formatSize(item.size));
             if (item.isSplit()) m.append(" • Split ").append(item.splits.length + 1).append(" file");
-            if (item.system) m.append(" • Sistem");
+            if (item.system) m.append(" • System");
             if (!item.info.enabled) m.append(" • Nonaktif");
             meta.setText(m.toString());
             check.setOnCheckedChangeListener(null);
@@ -826,7 +826,7 @@ public class MainActivity extends Activity {
             }
             name.setText(item.name);
             String date = item.modified > 0
-                    ? new SimpleDateFormat("d MMM yyyy HH:mm", new Locale("id", "ID"))
+                    ? new SimpleDateFormat("d MMM yyyy HH:mm", Locale.US)
                             .format(new Date(item.modified)) : "";
             meta.setText(formatSize(item.size) + (date.length() > 0 ? " • " + date : ""));
             return row;
@@ -842,18 +842,18 @@ public class MainActivity extends Activity {
 
         StringBuilder d = new StringBuilder();
         d.append(item.pkg).append("\n");
-        d.append("Versi ").append(item.version).append(" • ")
+        d.append("Version ").append(item.version).append(" • ")
                 .append(formatSize(item.size)).append("\n");
         if (item.isSplit()) {
             d.append("Split APK: ").append(item.splits.length + 1)
-                    .append(" file. Dikirim/dibackup sebagai bundle .apks, "
-                            + "bisa diinstall pakai Repak atau SAI.\n");
+                    .append(" files. Shared/backed up as an .apks bundle, "
+                            + "installable with Repak or SAI.\n");
         } else {
-            d.append("APK tunggal, bisa langsung diinstal di HP penerima.\n");
+            d.append("Single APK, installs directly on the receiving phone.\n");
         }
         if (item.firstInstall > 0) {
-            d.append("Diinstal ").append(new SimpleDateFormat("d MMM yyyy",
-                    new Locale("id", "ID")).format(new Date(item.firstInstall)));
+            d.append("Installed ").append(new SimpleDateFormat("d MMM yyyy",
+                    Locale.US).format(new Date(item.firstInstall)));
         }
         TextView details = label(d.toString(), 13, colMuted, false);
         details.setPadding(0, 0, 0, dp(12));
@@ -861,23 +861,23 @@ public class MainActivity extends Activity {
 
         final AlertDialog[] holder = new AlertDialog[1];
         if (item.isSplit()) {
-            addOption(layout, holder, "Kirim bundle lengkap .apks", true, new Action() {
+            addOption(layout, holder, "Share complete .apks bundle", true, new Action() {
                 public void run() { shareSingle(item, MODE_BUNDLE); }
             });
         } else {
-            addOption(layout, holder, "Kirim APK — Bluetooth / Quick Share / dll", true,
+            addOption(layout, holder, "Share APK — Bluetooth / Quick Share / etc.", true,
                     new Action() {
                         public void run() { shareSingle(item, MODE_APK); }
                     });
         }
-        addOption(layout, holder, "Clone / edit — nama, icon, package unik", false,
+        addOption(layout, holder, "Clone / edit — name, icon, unique package", false,
                 new Action() {
                     public void run() { showEditor(item); }
                 });
-        addOption(layout, holder, "Backup aplikasi ini", false, new Action() {
+        addOption(layout, holder, "Back up this app", false, new Action() {
             public void run() { backupSingle(item); }
         });
-        addOption(layout, holder, "Simpan ke folder Download/Repak", false, new Action() {
+        addOption(layout, holder, "Save to Download/Repak folder", false, new Action() {
             public void run() {
                 prepareAndThen(item, item.isSplit() ? MODE_BUNDLE : MODE_APK,
                         new AfterFile() {
@@ -888,28 +888,28 @@ public class MainActivity extends Activity {
             }
         });
         if (item.isSplit()) {
-            addOption(layout, holder, "Kirim base APK saja (sering gagal install)", false,
+            addOption(layout, holder, "Share base APK only (often fails to install)", false,
                     new Action() {
                         public void run() { shareSingle(item, MODE_APK); }
                     });
         }
-        addOption(layout, holder, "Kirim sebagai .zip (kalau .apk ditolak, mis. WhatsApp)",
+        addOption(layout, holder, "Share as .zip (if .apk is rejected, e.g. WhatsApp)",
                 false, new Action() {
                     public void run() { shareSingle(item, MODE_ZIP); }
                 });
-        addOption(layout, holder, "Salin nama package", false, new Action() {
+        addOption(layout, holder, "Copy package name", false, new Action() {
             public void run() {
                 ClipboardManager cm = (ClipboardManager)
                         getSystemService(Context.CLIPBOARD_SERVICE);
                 cm.setPrimaryClip(ClipData.newPlainText("package", item.pkg));
-                toast("Nama package disalin");
+                toast("Package name copied");
             }
         });
 
         holder[0] = new AlertDialog.Builder(this)
                 .setTitle(item.name)
                 .setView(layout)
-                .setNegativeButton("Tutup", null)
+                .setNegativeButton("Close", null)
                 .create();
         holder[0].show();
     }
@@ -1004,14 +1004,14 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
         iconButtonsLp.leftMargin = dp(14);
         iconButtons.setLayoutParams(iconButtonsLp);
-        Button pickIconBtn = secondaryButton("Ganti icon dari gambar");
+        Button pickIconBtn = secondaryButton("Change icon from image");
         pickIconBtn.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 pickIcon();
             }
         });
         iconButtons.addView(pickIconBtn);
-        Button resetIconBtn = secondaryButton("Pakai icon asli");
+        Button resetIconBtn = secondaryButton("Use original icon");
         LinearLayout.LayoutParams resetLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         resetLp.topMargin = dp(8);
@@ -1020,24 +1020,24 @@ public class MainActivity extends Activity {
             public void onClick(View v) {
                 chosenIcon = null;
                 editorIconPreview.setImageDrawable(item.icon);
-                toast("Icon asli dipakai");
+                toast("Original icon restored");
             }
         });
         iconButtons.addView(resetIconBtn);
         iconRow.addView(iconButtons);
         layout.addView(iconRow);
 
-        TextView nameLabel = label("Nama tampilan", 13, colMuted, true);
+        TextView nameLabel = label("Display name", 13, colMuted, true);
         nameLabel.setPadding(0, dp(16), 0, dp(4));
         layout.addView(nameLabel);
-        final EditText nameField = editorField(item.name + " Clone", "Nama aplikasi");
+        final EditText nameField = editorField(item.name + " Clone", "App name");
         layout.addView(nameField);
 
-        TextView pkgLabel = label("Package unik", 13, colMuted, true);
+        TextView pkgLabel = label("Unique package", 13, colMuted, true);
         pkgLabel.setPadding(0, dp(2), 0, dp(4));
         layout.addView(pkgLabel);
         final EditText pkgField = editorField(uniquePackage(item.pkg + ".clone"),
-                "contoh: com.aplikasi.clone");
+                "e.g. com.example.clone");
         layout.addView(pkgField);
 
         final TextView note = label("", 12, colMuted, false);
@@ -1047,19 +1047,19 @@ public class MainActivity extends Activity {
             public void run() {
                 String pkg = pkgField.getText().toString().trim();
                 if (pkg.equals(item.pkg)) {
-                    note.setText("Package sama dengan aslinya: hasil edit "
-                            + "ditandatangani kunci baru, jadi aplikasi asli harus "
-                            + "di-uninstall dulu sebelum hasil ini bisa diinstall "
-                            + "(data aplikasi asli akan hilang).");
+                    note.setText("Same package as the original: the edited result "
+                            + "is signed with a new key, so the original app must "
+                            + "be uninstalled before this result can be installed "
+                            + "(the original app data will be lost).");
                     note.setTextColor(0xFFDC2626);
                 } else if (isPackageInstalled(pkg)) {
-                    note.setText("Package ini sudah terinstall. Kalau itu clone "
-                            + "buatan Repak sebelumnya, hasil ini akan menimpanya "
-                            + "sebagai update. Kalau bukan, instalasi akan konflik.");
+                    note.setText("This package is already installed. If it is a clone "
+                            + "made by Repak earlier, this result will update it. "
+                            + "If not, installation will conflict.");
                     note.setTextColor(0xFFD97706);
                 } else {
-                    note.setText("Package baru: hasil clone terinstall berdampingan "
-                            + "dengan aplikasi aslinya, data terpisah.");
+                    note.setText("New package: the clone installs side by side "
+                            + "with the original app, with separate data.");
                     note.setTextColor(colMuted);
                 }
             }
@@ -1074,7 +1074,7 @@ public class MainActivity extends Activity {
         // Presets
         LinearLayout presetRow = new LinearLayout(this);
         presetRow.setOrientation(LinearLayout.HORIZONTAL);
-        Button clonePreset = chip("Preset clone");
+        Button clonePreset = chip("Clone preset");
         styleChip(clonePreset, false);
         clonePreset.setLayoutParams(new LinearLayout.LayoutParams(0, dp(40), 1f));
         clonePreset.setOnClickListener(new View.OnClickListener() {
@@ -1084,7 +1084,7 @@ public class MainActivity extends Activity {
             }
         });
         presetRow.addView(clonePreset);
-        Button editPreset = chip("Edit saja (package asli)");
+        Button editPreset = chip("Edit only (original package)");
         styleChip(editPreset, false);
         LinearLayout.LayoutParams editPresetLp =
                 new LinearLayout.LayoutParams(0, dp(40), 1.4f);
@@ -1100,7 +1100,7 @@ public class MainActivity extends Activity {
         layout.addView(presetRow);
 
         final AlertDialog[] holder = new AlertDialog[1];
-        Button installBtn = primaryButton("Buat & Install");
+        Button installBtn = primaryButton("Build & Install");
         LinearLayout.LayoutParams installLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(50));
         installLp.topMargin = dp(14);
@@ -1118,7 +1118,7 @@ public class MainActivity extends Activity {
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         actionRowLp.topMargin = dp(8);
         actionRow.setLayoutParams(actionRowLp);
-        Button saveBtn = secondaryButton("Buat & Simpan");
+        Button saveBtn = secondaryButton("Build & Save");
         saveBtn.setLayoutParams(new LinearLayout.LayoutParams(0, dp(46), 1f));
         saveBtn.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
@@ -1126,7 +1126,7 @@ public class MainActivity extends Activity {
             }
         });
         actionRow.addView(saveBtn);
-        Button shareBtn = secondaryButton("Buat & Kirim");
+        Button shareBtn = secondaryButton("Build & Share");
         LinearLayout.LayoutParams shareBtnLp =
                 new LinearLayout.LayoutParams(0, dp(46), 1f);
         shareBtnLp.leftMargin = dp(8);
@@ -1142,7 +1142,7 @@ public class MainActivity extends Activity {
         holder[0] = new AlertDialog.Builder(this)
                 .setTitle("Clone / edit " + item.name)
                 .setView(scroll)
-                .setNegativeButton("Batal", null)
+                .setNegativeButton("Cancel", null)
                 .create();
         holder[0].show();
     }
@@ -1154,7 +1154,7 @@ public class MainActivity extends Activity {
         try {
             startActivityForResult(intent, REQ_PICK_ICON);
         } catch (Exception e) {
-            toast("Tidak bisa membuka pemilih gambar");
+            toast("Could not open the image picker");
         }
     }
 
@@ -1164,16 +1164,16 @@ public class MainActivity extends Activity {
         final String newLabel = nameField.getText().toString().trim();
         final String newPackage = pkgField.getText().toString().trim();
         if (newLabel.length() == 0) {
-            toast("Nama tampilan tidak boleh kosong");
+            toast("Display name must not be empty");
             return;
         }
         if (!newPackage.matches("[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z][a-zA-Z0-9_]*)+")) {
-            toast("Format package tidak valid. Contoh: com.aplikasi.clone");
+            toast("Invalid package format. Example: com.example.clone");
             return;
         }
         if (holder[0] != null) holder[0].dismiss();
         final Bitmap iconBitmap = chosenIcon;
-        final AlertDialog progress = showProgress("Menyiapkan clone…");
+        final AlertDialog progress = showProgress("Preparing clone…");
         new Thread(new Runnable() {
             public void run() {
                 try {
@@ -1196,7 +1196,7 @@ public class MainActivity extends Activity {
                         public void run() {
                             progress.dismiss();
                             new AlertDialog.Builder(MainActivity.this)
-                                    .setTitle("Gagal membuat clone")
+                                    .setTitle("Failed to build clone")
                                     .setMessage(String.valueOf(e.getMessage()))
                                     .setPositiveButton("OK", null)
                                     .show();
@@ -1252,7 +1252,7 @@ public class MainActivity extends Activity {
         // Split app: edit base + every split, bundle as .apks
         File tempDir = new File(getCacheDir(), "clone/" + System.currentTimeMillis());
         if (!tempDir.mkdirs() && !tempDir.isDirectory()) {
-            throw new IOException("Tidak bisa membuat folder sementara");
+            throw new IOException("Could not create a temporary folder");
         }
         List<File> edited = new ArrayList<File>();
         List<String> entryNames = new ArrayList<String>();
@@ -1286,7 +1286,7 @@ public class MainActivity extends Activity {
         if (progress != null) {
             runOnUiThread(new Runnable() {
                 public void run() {
-                    setProgressText(progress, "Membungkus bundle .apks…");
+                    setProgressText(progress, "Bundling .apks…");
                 }
             });
         }
@@ -1344,7 +1344,7 @@ public class MainActivity extends Activity {
         if ("webp".equals(format)) compressFormat = Bitmap.CompressFormat.WEBP;
         else if ("jpeg".equals(format)) compressFormat = Bitmap.CompressFormat.JPEG;
         if (!canvas.compress(compressFormat, 95, out)) {
-            throw new IOException("Gagal membuat gambar icon");
+            throw new IOException("Failed to create the icon image");
         }
         canvas.recycle();
         return out.toByteArray();
@@ -1380,7 +1380,7 @@ public class MainActivity extends Activity {
 
     private void prepareAndThen(final AppItem item, final int mode,
                                 final AfterFile after) {
-        final AlertDialog progress = showProgress("Menyiapkan " + item.name + "…");
+        final AlertDialog progress = showProgress("Preparing " + item.name + "…");
         new Thread(new Runnable() {
             public void run() {
                 try {
@@ -1395,7 +1395,7 @@ public class MainActivity extends Activity {
                     runOnUiThread(new Runnable() {
                         public void run() {
                             progress.dismiss();
-                            toast("Gagal menyiapkan file: " + e.getMessage());
+                            toast("Failed to prepare file: " + e.getMessage());
                         }
                     });
                 }
@@ -1420,14 +1420,14 @@ public class MainActivity extends Activity {
                 return;
             }
         }
-        toast("Daftar aplikasi masih dimuat, coba lagi sebentar");
+        toast("App list is still loading, try again in a moment");
     }
 
     private void shareSelected() {
         final List<AppItem> items = selectedItems();
         if (items.isEmpty()) return;
         final AlertDialog progress = showProgress(
-                "Menyiapkan " + items.size() + " aplikasi…");
+                "Preparing " + items.size() + " apps…");
         new Thread(new Runnable() {
             public void run() {
                 try {
@@ -1437,7 +1437,7 @@ public class MainActivity extends Activity {
                         final int index = i + 1;
                         runOnUiThread(new Runnable() {
                             public void run() {
-                                setProgressText(progress, "Menyiapkan " + item.name
+                                setProgressText(progress, "Preparing " + item.name
                                         + " (" + index + "/" + items.size() + ")…");
                             }
                         });
@@ -1447,14 +1447,14 @@ public class MainActivity extends Activity {
                     runOnUiThread(new Runnable() {
                         public void run() {
                             progress.dismiss();
-                            shareFiles(files, items.size() + " aplikasi");
+                            shareFiles(files, items.size() + " apps");
                         }
                     });
                 } catch (final Exception e) {
                     runOnUiThread(new Runnable() {
                         public void run() {
                             progress.dismiss();
-                            toast("Gagal menyiapkan file: " + e.getMessage());
+                            toast("Failed to prepare file: " + e.getMessage());
                         }
                     });
                 }
@@ -1480,12 +1480,12 @@ public class MainActivity extends Activity {
         ClipData clip = ClipData.newUri(getContentResolver(), title, uris.get(0));
         for (int i = 1; i < uris.size(); i++) clip.addItem(new ClipData.Item(uris.get(i)));
         intent.setClipData(clip);
-        Intent chooser = Intent.createChooser(intent, "Kirim via…");
+        Intent chooser = Intent.createChooser(intent, "Share via…");
         chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
         try {
             startActivity(chooser);
         } catch (Exception e) {
-            toast("Tidak ada aplikasi yang bisa menerima file ini");
+            toast("No app can receive this file");
         }
     }
 
@@ -1596,7 +1596,7 @@ public class MainActivity extends Activity {
         final List<AppItem> items = selectedItems();
         if (items.isEmpty()) return;
         final AlertDialog progress = showProgress(
-                "Backup " + items.size() + " aplikasi…");
+                "Backing up " + items.size() + " apps…");
         new Thread(new Runnable() {
             public void run() {
                 int done = 0;
@@ -1626,11 +1626,11 @@ public class MainActivity extends Activity {
                     public void run() {
                         progress.dismiss();
                         if (finalError != null) {
-                            toast("Backup selesai " + doneCount + "/" + items.size()
-                                    + ". Gagal: " + finalError);
+                            toast("Backup finished " + doneCount + "/" + items.size()
+                                    + ". Failed: " + finalError);
                         } else {
                             toast("Backup " + doneCount
-                                    + " aplikasi tersimpan di Download/Repak/Backup");
+                                    + " apps saved to Download/Repak/Backup");
                         }
                         if (currentTab == TAB_BACKUP) loadBackups();
                     }
@@ -1715,40 +1715,40 @@ public class MainActivity extends Activity {
         layout.setPadding(dp(20), dp(8), dp(20), dp(12));
         TextView details = label(formatSize(item.size)
                 + (item.modified > 0 ? " • " + new SimpleDateFormat(
-                        "d MMM yyyy HH:mm", new Locale("id", "ID"))
+                        "d MMM yyyy HH:mm", Locale.US)
                         .format(new Date(item.modified)) : ""),
                 13, colMuted, false);
         details.setPadding(0, 0, 0, dp(12));
         layout.addView(details);
         final AlertDialog[] holder = new AlertDialog[1];
-        addOption(layout, holder, "Install / restore backup ini", true, new Action() {
+        addOption(layout, holder, "Install / restore this backup", true, new Action() {
             public void run() {
                 installBackup(item);
             }
         });
-        addOption(layout, holder, "Kirim backup ini", false, new Action() {
+        addOption(layout, holder, "Share this backup", false, new Action() {
             public void run() {
                 shareBackup(item);
             }
         });
-        addOption(layout, holder, "Hapus backup ini", false, new Action() {
+        addOption(layout, holder, "Delete this backup", false, new Action() {
             public void run() {
                 new AlertDialog.Builder(MainActivity.this)
-                        .setTitle("Hapus backup?")
+                        .setTitle("Delete backup?")
                         .setMessage(item.name)
-                        .setPositiveButton("Hapus", new DialogInterface.OnClickListener() {
+                        .setPositiveButton("Delete", new DialogInterface.OnClickListener() {
                             public void onClick(DialogInterface dialog, int which) {
                                 deleteBackup(item);
                             }
                         })
-                        .setNegativeButton("Batal", null)
+                        .setNegativeButton("Cancel", null)
                         .show();
             }
         });
         holder[0] = new AlertDialog.Builder(this)
                 .setTitle(item.name)
                 .setView(layout)
-                .setNegativeButton("Tutup", null)
+                .setNegativeButton("Close", null)
                 .create();
         holder[0].show();
     }
@@ -1756,13 +1756,13 @@ public class MainActivity extends Activity {
     private File copyBackupToCache(BackupItem item) throws IOException {
         File dir = new File(getCacheDir(), "install-input");
         if (!dir.mkdirs() && !dir.isDirectory()) {
-            throw new IOException("Tidak bisa membuat folder sementara");
+            throw new IOException("Could not create a temporary folder");
         }
         File dest = new File(dir, item.name);
         InputStream in;
         if (item.uri != null) {
             in = getContentResolver().openInputStream(item.uri);
-            if (in == null) throw new IOException("Backup tidak bisa dibaca");
+            if (in == null) throw new IOException("Backup cannot be read");
         } else {
             in = new FileInputStream(item.file);
         }
@@ -1784,7 +1784,7 @@ public class MainActivity extends Activity {
             Installer.requestInstallPermission(this);
             return;
         }
-        final AlertDialog progress = showProgress("Menyiapkan restore…");
+        final AlertDialog progress = showProgress("Preparing restore…");
         new Thread(new Runnable() {
             public void run() {
                 try {
@@ -1794,14 +1794,14 @@ public class MainActivity extends Activity {
                     runOnUiThread(new Runnable() {
                         public void run() {
                             progress.dismiss();
-                            toast("Memasang backup, konfirmasi di layar berikutnya");
+                            toast("Installing backup, confirm on the next screen");
                         }
                     });
                 } catch (final Exception e) {
                     runOnUiThread(new Runnable() {
                         public void run() {
                             progress.dismiss();
-                            toast("Gagal restore: " + e.getMessage());
+                            toast("Restore failed: " + e.getMessage());
                         }
                     });
                 }
@@ -1817,16 +1817,16 @@ public class MainActivity extends Activity {
             intent.putExtra(Intent.EXTRA_SUBJECT, item.name);
             intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             intent.setClipData(ClipData.newUri(getContentResolver(), item.name, item.uri));
-            Intent chooser = Intent.createChooser(intent, "Kirim via…");
+            Intent chooser = Intent.createChooser(intent, "Share via…");
             chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             try {
                 startActivity(chooser);
             } catch (Exception e) {
-                toast("Tidak ada aplikasi yang bisa menerima file ini");
+                toast("No app can receive this file");
             }
             return;
         }
-        final AlertDialog progress = showProgress("Menyiapkan backup…");
+        final AlertDialog progress = showProgress("Preparing backup…");
         new Thread(new Runnable() {
             public void run() {
                 try {
@@ -1845,7 +1845,7 @@ public class MainActivity extends Activity {
                     runOnUiThread(new Runnable() {
                         public void run() {
                             progress.dismiss();
-                            toast("Gagal menyiapkan backup: " + e.getMessage());
+                            toast("Failed to prepare backup: " + e.getMessage());
                         }
                     });
                 }
@@ -1863,7 +1863,7 @@ public class MainActivity extends Activity {
             }
         } catch (Exception ignored) {
         }
-        toast(deleted ? "Backup dihapus" : "Backup gagal dihapus");
+        toast(deleted ? "Backup deleted" : "Failed to delete backup");
         loadBackups();
     }
 
@@ -1880,7 +1880,7 @@ public class MainActivity extends Activity {
         try {
             startActivityForResult(intent, REQ_PICK_INSTALL_FILE);
         } catch (Exception e) {
-            toast("Tidak bisa membuka pemilih file");
+            toast("Could not open the file picker");
         }
     }
 
@@ -1906,16 +1906,16 @@ public class MainActivity extends Activity {
     private void confirmInstallUri(final Uri uri) {
         final String name = displayNameFor(uri);
         new AlertDialog.Builder(this)
-                .setTitle("Install file ini?")
-                .setMessage(name + "\n\nRepak akan memasangnya sebagai aplikasi. "
-                        + "Kalau ini bundle split (.apks/.apkm/.xapk), semua "
-                        + "split yang cocok dipasang sekaligus.")
+                .setTitle("Install this file?")
+                .setMessage(name + "\n\nRepak will install it as an app. "
+                        + "If this is a split bundle (.apks/.apkm/.xapk), all "
+                        + "matching splits are installed together.")
                 .setPositiveButton("Install", new DialogInterface.OnClickListener() {
                     public void onClick(DialogInterface dialog, int which) {
                         installFromUri(uri, name);
                     }
                 })
-                .setNegativeButton("Batal", null)
+                .setNegativeButton("Cancel", null)
                 .show();
     }
 
@@ -1924,17 +1924,17 @@ public class MainActivity extends Activity {
             Installer.requestInstallPermission(this);
             return;
         }
-        final AlertDialog progress = showProgress("Menyiapkan instalasi…");
+        final AlertDialog progress = showProgress("Preparing installation…");
         new Thread(new Runnable() {
             public void run() {
                 try {
                     File dir = new File(getCacheDir(), "install-input");
                     if (!dir.mkdirs() && !dir.isDirectory()) {
-                        throw new IOException("Tidak bisa membuat folder sementara");
+                        throw new IOException("Could not create a temporary folder");
                     }
                     File dest = new File(dir, sanitizeFileName(name));
                     InputStream in = getContentResolver().openInputStream(uri);
-                    if (in == null) throw new IOException("File tidak bisa dibaca");
+                    if (in == null) throw new IOException("File cannot be read");
                     try {
                         OutputStream out = new BufferedOutputStream(
                                 new FileOutputStream(dest));
@@ -1951,7 +1951,7 @@ public class MainActivity extends Activity {
                     runOnUiThread(new Runnable() {
                         public void run() {
                             progress.dismiss();
-                            toast("Memasang, konfirmasi di layar berikutnya");
+                            toast("Installing, confirm on the next screen");
                         }
                     });
                 } catch (final Exception e) {
@@ -1959,7 +1959,7 @@ public class MainActivity extends Activity {
                         public void run() {
                             progress.dismiss();
                             new AlertDialog.Builder(MainActivity.this)
-                                    .setTitle("Gagal install")
+                                    .setTitle("Install failed")
                                     .setMessage(String.valueOf(e.getMessage()))
                                     .setPositiveButton("OK", null)
                                     .show();
@@ -1973,11 +1973,11 @@ public class MainActivity extends Activity {
     private void installLocalFile(final File file) {
         if (!Installer.canInstall(this)) {
             Installer.requestInstallPermission(this);
-            toast("File hasil clone sudah dibuat. Aktifkan izin, lalu install "
-                    + "dari tab Backup / file tersimpan, atau buat ulang clone-nya.");
+            toast("The clone file is built. Enable the permission, then install "
+                    + "from the Backup tab / saved file, or rebuild the clone.");
             return;
         }
-        final AlertDialog progress = showProgress("Menyiapkan instalasi…");
+        final AlertDialog progress = showProgress("Preparing installation…");
         new Thread(new Runnable() {
             public void run() {
                 try {
@@ -1986,14 +1986,14 @@ public class MainActivity extends Activity {
                     runOnUiThread(new Runnable() {
                         public void run() {
                             progress.dismiss();
-                            toast("Memasang, konfirmasi di layar berikutnya");
+                            toast("Installing, confirm on the next screen");
                         }
                     });
                 } catch (final Exception e) {
                     runOnUiThread(new Runnable() {
                         public void run() {
                             progress.dismiss();
-                            toast("Gagal install: " + e.getMessage());
+                            toast("Install failed: " + e.getMessage());
                         }
                     });
                 }
@@ -2015,11 +2015,11 @@ public class MainActivity extends Activity {
             try {
                 startActivityForResult(intent, REQ_SAVE_DOCUMENT);
             } catch (Exception e) {
-                toast("Tidak bisa membuka pemilih file");
+                toast("Could not open the file picker");
             }
             return;
         }
-        final AlertDialog progress = showProgress("Menyimpan "
+        final AlertDialog progress = showProgress("Saving "
                 + (displayName != null ? displayName : file.getName()) + "…");
         new Thread(new Runnable() {
             public void run() {
@@ -2028,7 +2028,7 @@ public class MainActivity extends Activity {
                     runOnUiThread(new Runnable() {
                         public void run() {
                             progress.dismiss();
-                            toast("Tersimpan di " + path);
+                            toast("Saved to " + path);
                             if (currentTab == TAB_BACKUP) loadBackups();
                         }
                     });
@@ -2036,7 +2036,7 @@ public class MainActivity extends Activity {
                     runOnUiThread(new Runnable() {
                         public void run() {
                             progress.dismiss();
-                            toast("Gagal menyimpan: " + e.getMessage());
+                            toast("Failed to save: " + e.getMessage());
                         }
                     });
                 }
@@ -2050,9 +2050,9 @@ public class MainActivity extends Activity {
         String name = displayName != null ? displayName : file.getName();
         if (Build.VERSION.SDK_INT < 29) {
             File dir = getExternalFilesDir(subfolder.length() > 0 ? subfolder : "Saved");
-            if (dir == null) throw new IOException("Penyimpanan eksternal tidak tersedia");
+            if (dir == null) throw new IOException("External storage is not available");
             if (!dir.mkdirs() && !dir.isDirectory()) {
-                throw new IOException("Tidak bisa membuat folder");
+                throw new IOException("Could not create folder");
             }
             File dest = new File(dir, name);
             copyFile(file, dest);
@@ -2069,9 +2069,9 @@ public class MainActivity extends Activity {
             values.put(MediaStore.Downloads.IS_PENDING, 1);
             uri = getContentResolver().insert(
                     MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
-            if (uri == null) throw new IOException("MediaStore menolak file");
+            if (uri == null) throw new IOException("MediaStore rejected the file");
             OutputStream out = getContentResolver().openOutputStream(uri);
-            if (out == null) throw new IOException("Tidak bisa menulis file");
+            if (out == null) throw new IOException("Could not write file");
             InputStream in = new BufferedInputStream(new FileInputStream(file));
             try {
                 copyStream(in, out);
@@ -2108,13 +2108,13 @@ public class MainActivity extends Activity {
             final String name = pendingSaveName;
             pendingSaveFile = null;
             pendingSaveName = null;
-            final AlertDialog progress = showProgress("Menyimpan " + name + "…");
+            final AlertDialog progress = showProgress("Saving " + name + "…");
             new Thread(new Runnable() {
                 public void run() {
                     try {
                         OutputStream out = getContentResolver()
                                 .openOutputStream(uri, "wt");
-                        if (out == null) throw new IOException("Tidak bisa menulis file");
+                        if (out == null) throw new IOException("Could not write file");
                         InputStream in = new BufferedInputStream(
                                 new FileInputStream(file));
                         try {
@@ -2126,14 +2126,14 @@ public class MainActivity extends Activity {
                         runOnUiThread(new Runnable() {
                             public void run() {
                                 progress.dismiss();
-                                toast("Tersimpan: " + name);
+                                toast("Saved: " + name);
                             }
                         });
                     } catch (final Exception e) {
                         runOnUiThread(new Runnable() {
                             public void run() {
                                 progress.dismiss();
-                                toast("Gagal menyimpan: " + e.getMessage());
+                                toast("Failed to save: " + e.getMessage());
                             }
                         });
                     }
@@ -2147,7 +2147,7 @@ public class MainActivity extends Activity {
             public void run() {
                 try {
                     InputStream in = getContentResolver().openInputStream(uri);
-                    if (in == null) throw new IOException("Gambar tidak bisa dibaca");
+                    if (in == null) throw new IOException("Image cannot be read");
                     Bitmap decoded;
                     try {
                         decoded = BitmapFactory.decodeStream(
@@ -2155,7 +2155,7 @@ public class MainActivity extends Activity {
                     } finally {
                         in.close();
                     }
-                    if (decoded == null) throw new IOException("Format gambar tidak dikenal");
+                    if (decoded == null) throw new IOException("Unknown image format");
                     int side = Math.min(decoded.getWidth(), decoded.getHeight());
                     int x = (decoded.getWidth() - side) / 2;
                     int y = (decoded.getHeight() - side) / 2;
@@ -2169,13 +2169,13 @@ public class MainActivity extends Activity {
                             if (editorIconPreview != null) {
                                 editorIconPreview.setImageBitmap(scaled);
                             }
-                            toast("Icon baru dipilih");
+                            toast("New icon selected");
                         }
                     });
                 } catch (final Exception e) {
                     runOnUiThread(new Runnable() {
                         public void run() {
-                            toast("Gagal memuat gambar: " + e.getMessage());
+                            toast("Failed to load image: " + e.getMessage());
                         }
                     });
                 }

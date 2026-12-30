@@ -74,7 +74,7 @@ public class Axml {
     public Axml(byte[] data) throws IOException {
         this.data = data;
         if (data.length < 8 || StringPool.u16(data, 0) != 0x0003) {
-            throw new IOException("Bukan file AXML");
+            throw new IOException("Not an AXML file");
         }
         int headerSize = StringPool.u16(data, 2);
         int offset = headerSize;
@@ -92,7 +92,7 @@ public class Axml {
             chunks.add(c);
             offset += c.size;
         }
-        if (pool == null) throw new IOException("AXML tanpa string pool");
+        if (pool == null) throw new IOException("AXML without a string pool");
         parseElements();
     }
 

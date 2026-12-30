@@ -51,8 +51,8 @@ public class ApkEditor {
         ZipIO zip = new ZipIO(input);
 
         ZipIO.Entry manifestEntry = zip.get("AndroidManifest.xml");
-        if (manifestEntry == null) throw new IOException("AndroidManifest.xml tidak ditemukan");
-        if (progress != null) progress.onStage("Mengubah manifest…");
+        if (manifestEntry == null) throw new IOException("AndroidManifest.xml not found");
+        if (progress != null) progress.onStage("Patching manifest…");
         Axml axml = new Axml(zip.readEntry(manifestEntry));
         Axml.PatchResult patched = axml.patch(options.oldPackage,
                 options.newPackage, options.newLabel, options.isBase);
@@ -66,9 +66,9 @@ public class ApkEditor {
         Map<String, String> arscPathReplacements = new HashMap<String, String>();
 
         if (options.icon != null && options.isBase) {
-            if (progress != null) progress.onStage("Mengganti icon…");
+            if (progress != null) progress.onStage("Replacing icon…");
             if (arsc == null) {
-                result.notes.add("Icon tidak diganti: resources.arsc tidak ada");
+                result.notes.add("Icon not replaced: no resources.arsc");
             } else {
                 IconPlanner planner = new IconPlanner(zip, arsc, options.icon,
                         replacements, additions, arscPathReplacements, result);
@@ -78,7 +78,7 @@ public class ApkEditor {
                     planner.planIcon(patched.roundIconResId);
                 }
                 if (!result.iconChanged) {
-                    result.notes.add("Icon tidak berhasil diganti (format icon aplikasi ini tidak didukung)");
+                    result.notes.add("Could not replace the icon (this app's icon format is not supported)");
                 }
             }
         }
@@ -91,7 +91,7 @@ public class ApkEditor {
                     arscPathReplacements, packageChanged ? options.newPackage : null));
         }
 
-        if (progress != null) progress.onStage("Menulis ulang APK…");
+        if (progress != null) progress.onStage("Rewriting APK…");
         File unsigned = new File(output.getParentFile(),
                 output.getName() + ".unsigned.tmp");
         ZipIO.Writer writer = new ZipIO.Writer(unsigned);
@@ -124,7 +124,7 @@ public class ApkEditor {
         }
         writer.finish();
 
-        if (progress != null) progress.onStage("Menandatangani APK…");
+        if (progress != null) progress.onStage("Signing APK…");
         try {
             ApkSigner.sign(unsigned, output, identity);
         } finally {
