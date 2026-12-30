@@ -1,0 +1,40 @@
+name: Upload release asset
+
+# The PAT used to push from Muse cannot call uploads.github.com
+# (host not registered on the credential), so the signed APK is
+# committed under releases/ and this workflow attaches it to the
+# matching GitHub Release with the built-in GITHUB_TOKEN.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "releases/*.apk"
+      - ".github/workflows/release-asset.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload APK assets to their releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          for apk in releases/*.apk; do
+            base="$(basename "$apk" .apk)"          # Repak-v2.0
+            tag="v${base##*-v}"                      # v2.0
+            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              echo "Uploading $apk to release $tag"
+              gh release upload "$tag" "$apk" --clobber --repo "$GITHUB_REPOSITORY"
+            else
+              echo "Release $tag does not exist yet, skipping $apk"
+            fi
+          done
