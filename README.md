@@ -83,3 +83,7 @@ keystore, the build creates a new local one — an APK you build yourself
 cannot update an official Repak install signed with a different key.
 GitHub Actions (`.github/workflows/android.yml`) builds the APK on every
 push.
+
+---
+
+Made by Brudzewo Muse AI
