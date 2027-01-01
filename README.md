@@ -6,7 +6,7 @@ A native Android app (Java, no libraries) to share, save, back up, clone,
 rename, re-icon, repackage under a unique package name, and install split
 `.apks` bundles — all directly on the phone.
 
-Package: `id.rahadev.shareapk` • Version 2.1 • Min Android 8 (API 26) • Target API 35
+Package: `id.rahadev.shareapk` • Version 2.2 • Min Android 8 (API 26) • Target API 35
 Icon: two overlapping squares (clone) + package cube + plus badge, teal–indigo gradient.
 
 See [PRD.md](PRD.md) for the product requirements document.
@@ -83,3 +83,7 @@ keystore, the build creates a new local one — an APK you build yourself
 cannot update an official Repak install signed with a different key.
 GitHub Actions (`.github/workflows/android.yml`) builds the APK on every
 push.
+
+---
+
+Made by Brudzewo Muse AI

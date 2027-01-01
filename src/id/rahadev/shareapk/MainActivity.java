@@ -1669,6 +1669,7 @@ public class MainActivity extends Activity {
                                 item.modified = cursor.getLong(3) * 1000L;
                                 item.uri = ContentUris.withAppendedId(
                                         MediaStore.Downloads.EXTERNAL_CONTENT_URI, id);
+                                item.name = repairBackupName(item.uri, item.name);
                                 loaded.add(item);
                             }
                         }
@@ -1758,7 +1759,7 @@ public class MainActivity extends Activity {
         if (!dir.mkdirs() && !dir.isDirectory()) {
             throw new IOException("Could not create a temporary folder");
         }
-        File dest = new File(dir, item.name);
+        File dest = new File(dir, stripBinSuffix(item.name));
         InputStream in;
         if (item.uri != null) {
             in = getContentResolver().openInputStream(item.uri);
@@ -2064,7 +2065,8 @@ public class MainActivity extends Activity {
         try {
             ContentValues values = new ContentValues();
             values.put(MediaStore.Downloads.DISPLAY_NAME, name);
-            values.put(MediaStore.Downloads.MIME_TYPE, mimeForName(name));
+            String mime = mediaStoreMimeForName(name);
+            if (mime != null) values.put(MediaStore.Downloads.MIME_TYPE, mime);
             values.put(MediaStore.Downloads.RELATIVE_PATH, relativePath);
             values.put(MediaStore.Downloads.IS_PENDING, 1);
             uri = getContentResolver().insert(
@@ -2079,10 +2081,12 @@ public class MainActivity extends Activity {
                 in.close();
                 out.close();
             }
+            repairDisplayName(uri, name);
             ContentValues done = new ContentValues();
             done.put(MediaStore.Downloads.IS_PENDING, 0);
             getContentResolver().update(uri, done, null, null);
-            return relativePath + "/" + name;
+            String actual = repairDisplayName(uri, name);
+            return relativePath + "/" + actual;
         } catch (IOException e) {
             if (uri != null) {
                 try {
@@ -2192,8 +2196,76 @@ public class MainActivity extends Activity {
     private String mimeForName(String name) {
         String lower = name.toLowerCase(Locale.ROOT);
         if (lower.endsWith(".apk")) return "application/vnd.android.package-archive";
-        if (lower.endsWith(".zip")) return "application/zip";
+        if (lower.endsWith(".zip") || lower.endsWith(".apks")
+                || lower.endsWith(".apkm") || lower.endsWith(".xapk")) {
+            return "application/zip";
+        }
         return "application/octet-stream";
+    }
+
+    /**
+     * MIME type to declare to MediaStore, or null to let it infer from the
+     * extension. Declaring application/octet-stream for .apks made some
+     * OEM MediaProviders rename backups to .bin.
+     */
+    private String mediaStoreMimeForName(String name) {
+        String lower = name.toLowerCase(Locale.ROOT);
+        if (lower.endsWith(".apk")) return "application/vnd.android.package-archive";
+        if (lower.endsWith(".zip")) return "application/zip";
+        return null;
+    }
+
+    private String queryDisplayName(Uri uri) {
+        Cursor cursor = null;
+        try {
+            cursor = getContentResolver().query(uri,
+                    new String[]{MediaStore.Downloads.DISPLAY_NAME},
+                    null, null, null);
+            if (cursor != null && cursor.moveToFirst()) return cursor.getString(0);
+        } catch (Exception ignored) {
+        } finally {
+            if (cursor != null) cursor.close();
+        }
+        return null;
+    }
+
+    /** Force the stored display name back to the intended one if needed. */
+    private String repairDisplayName(Uri uri, String intended) {
+        String actual = queryDisplayName(uri);
+        if (actual == null || actual.equals(intended)) {
+            return actual != null ? actual : intended;
+        }
+        try {
+            ContentValues values = new ContentValues();
+            values.put(MediaStore.Downloads.DISPLAY_NAME, intended);
+            String mime = mediaStoreMimeForName(intended);
+            if (mime != null) values.put(MediaStore.Downloads.MIME_TYPE, mime);
+            getContentResolver().update(uri, values, null, null);
+        } catch (Exception ignored) {
+        }
+        actual = queryDisplayName(uri);
+        return actual != null ? actual : intended;
+    }
+
+    /** Strip a spurious .bin MediaStore appended after a known extension. */
+    private String stripBinSuffix(String name) {
+        if (name == null) return null;
+        String lower = name.toLowerCase(Locale.ROOT);
+        String[] known = {".apk.bin", ".apks.bin", ".apkm.bin", ".xapk.bin",
+                ".zip.bin"};
+        for (String suffix : known) {
+            if (lower.endsWith(suffix)) {
+                return name.substring(0, name.length() - 4);
+            }
+        }
+        return name;
+    }
+
+    /** Rename a legacy .bin backup back to its real extension in place. */
+    private String repairBackupName(Uri uri, String name) {
+        String fixed = stripBinSuffix(name);
+        if (fixed == null || fixed.equals(name)) return name;
+        return repairDisplayName(uri, fixed);
     }
 
     private String sanitize(String s) {
