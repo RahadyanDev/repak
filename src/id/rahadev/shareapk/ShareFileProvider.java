@@ -86,7 +86,10 @@ public class ShareFileProvider extends ContentProvider {
         if (name == null) return "application/octet-stream";
         String lower = name.toLowerCase();
         if (lower.endsWith(".apk")) return "application/vnd.android.package-archive";
-        if (lower.endsWith(".zip")) return "application/zip";
+        if (lower.endsWith(".zip") || lower.endsWith(".apks")
+                || lower.endsWith(".apkm") || lower.endsWith(".xapk")) {
+            return "application/zip";
+        }
         return "application/octet-stream";
     }
 

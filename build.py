@@ -71,8 +71,8 @@ OUT = os.environ.get("OUT_APK") or (
     if os.path.isdir(os.path.join(HOME, "workspace/your_files"))
     else os.path.join(BASE, "Repak.apk"))
 
-VERSION_CODE = os.environ.get("VERSION_CODE", "3")
-VERSION_NAME = os.environ.get("VERSION_NAME", "2.1")
+VERSION_CODE = os.environ.get("VERSION_CODE", "4")
+VERSION_NAME = os.environ.get("VERSION_NAME", "2.2")
 
 env = dict(os.environ)
 if JDK:

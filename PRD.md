@@ -4,11 +4,11 @@
 | --- | --- |
 | Product | Repak |
 | Package | `id.rahadev.shareapk` |
-| Current version | 2.1 (versionCode 3) |
+| Current version | 2.2 (versionCode 4) |
 | Platform | Android 8.0+ (API 26), target API 35 |
 | Repository | https://github.com/RahadyanDev/repak |
-| Status | v2.1 released; repository public since 2026-12-31 |
-| Last updated | 2026-12-31 |
+| Status | v2.2 released; repository public since 2026-12-31 |
+| Last updated | 2027-01-01 |
 
 ## 1. Overview
 
@@ -261,6 +261,12 @@ needs no account.
 - **v2.1** (2026-12-31) — full English UI (all tabs, dialogs, toasts,
   progress and error messages); documentation and release notes are
   English as well. Same package and signing key, updates v2.0 in place.
+- **v2.2** (2027-01-01) — fixed backups/saves of split apps landing as
+  `.bin` files: bundle extensions no longer declare an
+  `application/octet-stream` MIME type to MediaStore (some OEM
+  MediaProviders rewrite the display name to match the MIME type), the
+  stored display name is verified and repaired after saving, and legacy
+  `.bin` backups are renamed back to `.apk`/`.apks` in the Backup tab.
 
 ## 13. Future candidates
 
